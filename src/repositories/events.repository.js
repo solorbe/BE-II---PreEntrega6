@@ -4,9 +4,14 @@ export class EventRepository {
   constructor(dao = new EventDao()) {
     this.dao = dao;
   }
-  async getAllEvent() {
-    return this.dao.getAllEvent();
+  async getAllEvent(filter, options) {
+    return this.dao.getAllEvent(filter, options);
   }
+  
+  async count(filter) {
+    return this.dao.count(filter);
+  }
+  
   async getEventById(eventId) {
     return this.dao.getEventById(eventId);
   }
@@ -14,7 +19,7 @@ export class EventRepository {
     return this.dao.create(data);
   }
   async update(eventId, data) {
-    return this.dao.findByIdAndUpdate(eventId, data, { new: true });
+    return this.dao.findByIdAndUpdate(eventId, data, { returnDocument: 'after', runValidators: true });
   }
 }
 

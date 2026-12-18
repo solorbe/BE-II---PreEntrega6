@@ -321,6 +321,45 @@ Con el servidor corriendo (por defecto en `http://localhost:3000`, salvo que hay
   - `200 OK`
   - `403 Forbidden`
 
+### 10. Consultar un evento publicado
+
+- **Método:** `GET`
+- **Ruta:** `api/events/:eventId`
+- **Descripción:** Devuelve la información de un evento específico.
+- **Body:** No requiere.
+- **Respuestas:**
+  - `200 OK`
+
+    ```json
+    {
+      "status": "success",
+      "payload": {
+        "_id": "6b207c1c8d0ec30649fe516d",
+        "title": "Organizado por Organizer TED",
+        "description": "Descripcion para Organizer TED",
+        "date": "2027-03-15T00:00:00.000Z",
+        "location": "Rosario TED",
+        "capacity": 1000,
+        "category": "TED",
+        "price": 80000,
+        "status": "draft",
+        "createdBy": "6b0c7f8241dc05b3e56582ed",
+        "createdAt": "2027-12-14T23:30:36.796Z",
+        "updatedAt": "2027-12-14T23:30:36.796Z",
+        "__v": 0
+      }
+    }
+    ```
+
+  - `500 Internal Server Error`
+
+    ``` json
+    {
+    "status": "error",
+    "message": "Evento no encontrado"
+    }
+    ```
+
 ## Matriz de permisos de acceso según el rol del usuario
 
 | Acción | user | organizer | admin |

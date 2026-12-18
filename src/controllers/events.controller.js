@@ -4,7 +4,24 @@ import {serviceEvent} from '../services/events.services.js';
 
 export const getAllEvent = async (req, res) => {
   try {
-    const result = await serviceEvent.getAllEvent(req.query);
+  const result = await serviceEvent.getAllEvent(req.query);
+  //console.log('Result in getAllEvent controller:', result); // Log the result for debugging
+    res.status(200).json({
+      status: 'success',
+      payload: result
+    });
+  } catch (error) {
+    res.status(error.statusCode ?? 500).json({
+      status: 'error',
+      message: error.message
+    });
+  }
+};
+
+export const getEventById = async (req, res) => {
+  try {
+    const { eventId } = req.params;
+    const result = await serviceEvent.getEventById(eventId);
 
     res.status(200).json({
       status: 'success',
@@ -12,9 +29,9 @@ export const getAllEvent = async (req, res) => {
     });
 
   } catch (error) {
-    res.status(error.statusCode ?? 500).json({
+    res.status(500).json({
       status: 'error',
-      message: error.message
+      message: "Evento no encontrado"
     });
   }
 };
@@ -27,6 +44,8 @@ export const createEvent = async (req, res) => {
     date,
     location,
     capacity,
+    category,
+    price,
     status} = req.body
 
     if (!title || !location || !capacity) {
