@@ -101,6 +101,22 @@ Con el servidor corriendo (por defecto en `http://localhost:3000`, salvo que hay
         }
     ```
 
+    Permite filtrar por: status, category, location, rango de fechas (dateFrom, dateTo)
+    Soporta paginación y ordenamiento
+    **Respuestas:**
+
+    ```json
+        "total": 9,
+        "totalPages": 3,
+        "page": 2,
+        "limit": 3,
+        "sort": "-date",
+        "hasPrevPage": true,
+        "hasNextPage": true,
+        "prevPage": 1,
+        "nextPage": 3
+    ```
+
 ### 3. Crear Evento
 
 - **Método:** `POST`
@@ -359,6 +375,19 @@ Con el servidor corriendo (por defecto en `http://localhost:3000`, salvo que hay
     "message": "Evento no encontrado"
     }
     ```
+
+### 11.  Cancelar eventos propios (organizer) o cualquier evento (admin)
+
+- **Método:** `PATCH`
+- **Ruta:** `/api/events/:eventId/status`
+- **Ejemplo de Body:**
+    {
+    "status": "cancelled"
+    }
+
+- **Respuestas:**
+  - `200 OK`
+  - `400 Status no válido`
 
 ## Matriz de permisos de acceso según el rol del usuario
 

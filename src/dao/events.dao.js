@@ -2,10 +2,10 @@
 import { EventModel } from '../models/events.model.js';
 
 export class EventDao {
-  async getAllEvent(filter, { skip, limit }) {
-    //console.log("EventModel", skip, limit); // Log the skip and limit values for debugging
+  async getAllEvent(filter, { skip, limit, sort }) {
     return await EventModel.find(filter)
       .populate('createdBy', 'first_name last_name email')
+      .sort(sort)
       .skip(skip)
       .limit(limit)
   };    

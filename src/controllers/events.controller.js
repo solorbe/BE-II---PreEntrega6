@@ -1,11 +1,8 @@
-// import { EventModel } from '../models/events.model.js';
 import {serviceEvent} from '../services/events.services.js';
-//import mongoose from 'mongoose';
 
 export const getAllEvent = async (req, res) => {
   try {
-  const result = await serviceEvent.getAllEvent(req.query);
-  //console.log('Result in getAllEvent controller:', result); // Log the result for debugging
+    const result = await serviceEvent.getAllEvent(req.query);
     res.status(200).json({
       status: 'success',
       payload: result
@@ -29,13 +26,12 @@ export const getEventById = async (req, res) => {
     });
 
   } catch (error) {
-    res.status(500).json({
+    res.status(404).json({
       status: 'error',
       message: "Evento no encontrado"
     });
   }
 };
-
 
 export const createEvent = async (req, res) => {
   try {
@@ -74,3 +70,26 @@ export const updateEvent = async (req, res) => {
   }
 };
 
+export const patchEvent = async (req, res) => {
+  try {
+    const { eventId } = req.params;
+    const { status } = req.body;
+    const event = await serviceEvent.patchEvent(eventId, status);
+    if (!event) {
+      return res.status(404).json({
+        status: 'error',
+        message: 'Evento no encontrado'
+      });
+    }
+    res.status(200).json({
+      status: 'success',
+      data: event
+    });
+
+  } catch (error) {
+    res.status(400).json({
+      status: 'error',
+      message: error.message
+    });
+  }
+};

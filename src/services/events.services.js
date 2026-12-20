@@ -7,11 +7,10 @@ export class EventService {
   }
 
   async getAllEvent(query={}) {
-    //console.log('Query parameters in event service:', query); // Log the query parameters for debugging
+    const { sort = 'date' } = query;
     const filter = buildFilter(query);
-    //console.log('Filter in getAllEvent:', filter); // Log the filter for debugging
     const { page, limit, skip } = buildPagination(query);
-    const data = await this.eventRepository.getAllEvent(filter, { skip, limit });
+    const data = await this.eventRepository.getAllEvent(filter, { skip, limit, sort: sort });
     const total = await this.eventRepository.count(filter);
     const totalPages = Math.ceil(total / limit);
     const hasPrevPage = page > 1;
@@ -24,6 +23,7 @@ export class EventService {
       totalPages,
       page,
       limit,
+      sort,
       hasPrevPage,
       hasNextPage,
       prevPage,
@@ -44,7 +44,10 @@ export class EventService {
   async updateEvent(eventId, data) {
     return this.eventRepository.update(eventId, data);
   }
-
+  
+  async patchEvent (id, status) {
+    return await this.eventRepository.patch(id, status);
+  };
 }
 
 const buildFilter = ({ status, location, dateFrom, dateTo }) => {
