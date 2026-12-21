@@ -63,15 +63,12 @@ const buildFilter = ({ status, location, dateFrom, dateTo }) => {
     if (dateFrom) filter.date.$gte = dateFrom;
     if (dateTo) filter.date.$lte = dateTo;
   }
-  //console.log('Filter built:', filter); // Log the filter for debugging
   return filter;
 };
 
 const buildPagination = ({ page, limit }) => {
   const pageNumber = parseInt(page);
   const limitNumber = parseInt(limit);
-  //console.log('Pagination built:', { page: pageNumber, limit: limitNumber, skip: (pageNumber - 1) * limitNumber }); // Log the pagination for debugging
-
   return { page: pageNumber, limit: limitNumber, skip: (pageNumber - 1) * limitNumber };
 };
 

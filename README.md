@@ -1,4 +1,4 @@
-# PreEntrega 5 - Backend II
+# PreEntrega 6 - Backend II
 
 ## Descripción del proyecto
 
@@ -78,7 +78,8 @@ Con el servidor corriendo (por defecto en `http://localhost:3000`, salvo que hay
 
 - **Método:** `GET`
 - **Ruta:** `api/events`
-- **Descripción:** Devuelve los eventos disponibles.
+- **Descripción:** Devuelve los eventos disponibles. Permite filtrar por: status, category, location, rango de fechas (dateFrom, dateTo)
+    Soporta paginación y ordenamiento
 - **Body:** No requiere.
 - **Respuestas:**
   - `200 OK`
@@ -101,9 +102,7 @@ Con el servidor corriendo (por defecto en `http://localhost:3000`, salvo que hay
         }
     ```
 
-    Permite filtrar por: status, category, location, rango de fechas (dateFrom, dateTo)
-    Soporta paginación y ordenamiento
-    **Respuestas:**
+- **Respuestas:** de paginación y ordenamiento
 
     ```json
         "total": 9,
@@ -423,7 +422,7 @@ Se utiliza el endpoint `GET /api/sessions` de acuerdo a lo comentado en el punto
 
 ## Ejemplos de casos de prueba en
 
-  Casos a probar antes de entregar.pdf
+  Casos a probar antes de entregar VI.pdf
 
 ## Instrucciones para ejecutar los tests
 
@@ -447,7 +446,7 @@ Respuesta:
 ## Estructura actual
 
 ```bash
-BE II - PreEntrega3/
+BE II - PreEntrega6/
 ├── src/
 │   ├── config/
 │   │   ├── config.js
@@ -462,8 +461,9 @@ BE II - PreEntrega3/
 │   │   └── users.dao.js
 │   ├── middlewares/
 │   │   ├──auth.middlewares.js
-│       ├──authorize.middlewares.js
-│   │   └──passport.middleware.js
+│   │   ├──authorize.middlewares.js
+│   │   ├──passport.middleware.js
+│   │   └──validate.middlewares.js
 │   ├── models/
 │   │   ├── events.model.js
 │   │   ├── sessions.model.js
@@ -494,13 +494,3 @@ BE II - PreEntrega3/
 ├── package.json
 └── README.md
 ```
-
------------------
-
-| Acción | user | organizer | admin |
-| ------- | ----- | ---------- | ------- |
-| Consultar eventos publicados | ✅ | ✅ | ✅ |
-| Crear eventos | ❌ | ✅ | ✅ |
-| Modificar eventos propios | ❌ | ✅ | ✅ |
-| Modificar cualquier evento | ❌ | ❌ | ✅ |
-| Ver todos los usuarios | ❌ | ❌ | ✅ |
